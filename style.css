@@ -22,8 +22,10 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .admin-btn { background: rgba(253, 203, 110, 0.15); color: var(--gold); border: 1px solid var(--gold); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
 .profile-card { margin: 12px 16px 0; background: var(--card); border: 1px solid #252a34; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
-.user-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.user-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .neon-nick { color: #00cec9; text-shadow: 0 0 8px rgba(0, 206, 201, 0.6); }
+.crimson-nick { color: #ff7675; text-shadow: 0 0 8px rgba(255, 118, 117, 0.6); }
+.custom-status { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
 .rank-pill { font-size: 11px; background: rgba(108, 92, 231, 0.2); color: #a29bfe; padding: 2px 7px; border-radius: 6px; }
 .scam-pill { font-size: 11px; background: rgba(214, 48, 49, 0.25); color: var(--red); padding: 2px 7px; border-radius: 6px; font-weight: 800; }
 .user-stats { font-size: 12px; color: var(--muted); }
@@ -56,6 +58,8 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 
 .card h3 { font-size: 16px; margin-bottom: 6px; }
 .card p { font-size: 14px; color: #c8d6e5; line-height: 1.4; margin-bottom: 10px; }
+.proof-box { background: rgba(0, 184, 148, 0.1); border: 1px solid rgba(0, 184, 148, 0.35); padding: 9px 11px; border-radius: 9px; margin-bottom: 10px; font-size: 12px; }
+.proof-box a { color: #00cec9; font-weight: 700; word-break: break-all; }
 .card-author { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
 .report-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 2px 6px; }
 
@@ -74,24 +78,29 @@ header { display: flex; justify-content: space-between; align-items: center; pad
 .poll-opt.voted { border-color: var(--vibe); background: rgba(0, 206, 201, 0.1); }
 
 .box { margin: 16px; background: var(--card); padding: 18px; border-radius: 16px; border: 1px solid #252a34; }
+.form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
 .sub-text { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
-.nick-row { display: flex; gap: 8px; }
+.nick-row, .ttl-row { display: flex; gap: 8px; }
 .dice-btn { background: #2d3436; border: 1px solid #3d4452; color: white; border-radius: 8px; padding: 0 14px; margin-top: 6px; margin-bottom: 12px; font-size: 18px; cursor: pointer; }
 input, select, textarea { width: 100%; background: #0f1115; border: 1px solid #2f3640; color: white; padding: 10px; border-radius: 8px; margin-top: 6px; margin-bottom: 12px; font-size: 14px; }
 
 .fab { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: white; width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 28px; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.5); cursor: pointer; }
 .leader-row, .shop-item { background: var(--card); padding: 13px 14px; border-radius: 12px; border: 1px solid #252a34; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
-.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
 .modal-content { background: var(--card); width: 100%; max-width: 500px; border-radius: 18px 18px 0 0; padding: 16px; border-top: 1px solid #2f3640; }
 .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #252a34; margin-bottom: 10px; }
-.close-btn { background: transparent; border: none; color: var(--muted); font-size: 18px; cursor: pointer; }
+.close-btn { background: transparent; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 2px 6px; }
 .chat-box { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
 .chat-msg { background: #0f1115; padding: 8px 12px; border-radius: 10px; font-size: 13px; max-width: 82%; }
 .chat-msg.mine { align-self: flex-end; background: rgba(108, 92, 231, 0.25); border: 1px solid rgba(108, 92, 231, 0.4); }
 .chat-msg span { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
 .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
 .chat-input-row input { margin: 0; }
+
+.admin-section { background: #0f1115; padding: 12px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #252a34; }
+.admin-section h4 { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+.adm-user-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 8px 10px; border-radius: 8px; }
 
 #camouflage { display: none; background: #ffffff; color: #222; min-height: 100vh; padding: 20px; }
 #camouflage h2 { font-size: 18px; margin-bottom: 12px; border-bottom: 2px solid #333; padding-bottom: 6px; }

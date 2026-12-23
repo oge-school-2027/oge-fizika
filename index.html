@@ -94,3 +94,192 @@
         .task-box { background: #f8f9fa; border: 1px solid #ddd; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
     </style>
 </head>
+<body>
+
+<div id="camouflage">
+    <h2>Тренажёр ОГЭ 2026 — Физика и Математика (Вариант №14)</h2>
+    <div class="task-box">
+        <b>Задание 18.</b> На клетчатой бумаге с размером клетки 1×1 изображён треугольник ABC. Найдите длину его средней линии, параллельной стороне AC.
+    </div>
+    <div class="task-box">
+        <b>Задание 21 (Физика).</b> Автомобиль массой 1,5 т движется равномерно по горизонтальному участку пути. Коэффициент трения равен 0,02. Определите силу тяги двигателя.
+    </div>
+    <button class="cam-back-btn" onclick="togglePanic()">Вернуться к статистике</button>
+</div>
+
+<div id="app">
+    <header>
+        <div class="logo">Школьный<span>Хаб</span> 🤫</div>
+        <div class="header-actions">
+            <button id="admin-panel-btn" class="admin-btn" style="display:none;" onclick="openAdminModal()">👑 Пульт</button>
+            <button class="panic-btn" onclick="togglePanic()">📚 ШУХЕР</button>
+        </div>
+    </header>
+
+    <div id="auth-view" class="box" style="display:none;">
+        <h3>Вход только для своих</h3>
+        <p class="sub-text">Полная анонимность: реальное имя не нужно. Слабым тут не место.</p>
+        <input id="inv-code" placeholder="Инвайт-код доступа">
+        <div class="nick-row">
+            <input id="reg-name" placeholder="Твой позывной">
+            <button class="dice-btn" onclick="genRandomNick()" title="Случайный позывной">🎲</button>
+        </div>
+        <input id="reg-grade" placeholder="Параллель (например, 8 или 9, можно скрыть)">
+        <button id="reg-btn" class="btn full-width" onclick="register()">Войти в систему</button>
+    </div>
+
+    <div id="main-view" style="display:none;">
+        <div class="profile-card">
+            <div>
+                <div class="user-title">
+                    <span id="user-name"></span>
+                    <span id="user-verified" style="display:none;" title="Отмечен админом">✅</span>
+                    <span id="user-scammer" class="scam-pill" style="display:none;">🤡 Кидала</span>
+                    <span id="user-rank" class="rank-pill"></span>
+                </div>
+                <div id="user-custom-title" class="custom-status" style="display:none;"></div>
+                <div class="user-stats">Баланс: <b id="user-coins">0</b> HC • Респект: <b id="user-karma">0</b></div>
+            </div>
+            <div class="invite-box" onclick="copyInvite()">
+                <span>Инвайт:</span>
+                <b id="invite-hint">🔒 2 дела</b>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('all', this)">🔥 Всё подряд</button>
+            <button class="tab" onclick="switchTab('quest', this)">🎯 Задания</button>
+            <button class="tab" onclick="switchTab('market', this)">🛒 Бартер</button>
+            <button class="tab" onclick="switchTab('vibe', this)">📡 Инсайд / Опросы</button>
+            <button class="tab" onclick="switchTab('top', this)">🏆 Топ</button>
+            <button class="tab" onclick="switchTab('shop', this)">🛍️ Магазин</button>
+        </div>
+
+        <div id="create-form" class="box" style="display:none;">
+            <div class="form-header">
+                <h3>Новое задание или тема</h3>
+                <button class="close-btn" onclick="toggleForm()">✕</button>
+            </div>
+            <select id="p-type" onchange="toggleCreateFields()">
+                <option value="quest">🎯 Задание (жёсткий угар / испытание)</option>
+                <option value="market">🛒 Бартер / Шмот / Хавчик</option>
+                <option value="poll">📡 Анонимный опрос / Вброс</option>
+            </select>
+
+            <div id="standard-fields">
+                <select id="p-cat">
+                    <option>🔥 Жёсткий угар</option>
+                    <option>⚡ Опасная авантюра</option>
+                    <option>🎒 Снаряга и шмот</option>
+                    <option>🍔 Бартер и хавчик</option>
+                    <option>🕵️ Тайная операция</option>
+                </select>
+                <input id="p-title" placeholder="Суть (напр: Сделай это на глазах у всех...)">
+                <textarea id="p-desc" rows="2" placeholder="Подробности: локация, время, жёсткие условия..."></textarea>
+                
+                <select id="p-reward-type" onchange="toggleRewardInput()">
+                    <option value="hc">💎 Оплата в Хаб-коинах (HC)</option>
+                    <option value="barter">🎁 Бартер / Ништяки (залог 15 HC)</option>
+                </select>
+                <input id="p-reward-hc" type="number" min="5" max="1000" placeholder="Сколько HC заплатить (например, 35)">
+                <input id="p-reward-barter" style="display:none;" placeholder="Что отдашь за выполнение (напр: бургер, энергетик)">
+                
+                <div class="ttl-row">
+                    <input id="p-ttl-val" type="number" min="1" max="365" value="2" placeholder="Время">
+                    <select id="p-ttl-unit">
+                        <option value="1">Минут</option>
+                        <option value="60" selected>Часов</option>
+                        <option value="1440">Дней</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="poll-fields" style="display:none;">
+                <input id="poll-question" placeholder="Вопрос или вброс для своих">
+                <input id="poll-opt1" placeholder="Вариант 1">
+                <input id="poll-opt2" placeholder="Вариант 2">
+                <input id="poll-opt3" placeholder="Вариант 3 (необязательно)">
+            </div>
+
+            <button id="pub-btn" class="btn full-width" onclick="createPost()">Запустить</button>
+        </div>
+
+        <div id="feed" class="feed"></div>
+        <div id="vibe-feed" class="feed" style="display:none;"></div>
+        <div id="leaderboard" class="feed" style="display:none;"></div>
+        <div id="shop-view" class="feed" style="display:none;"></div>
+
+        <button id="fab-btn" class="fab" onclick="toggleForm()">+</button>
+    </div>
+</div>
+
+<div id="proof-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <b>📹 Сдать видео-отчёт</b>
+            <button class="close-btn" onclick="closeProofModal()">✕</button>
+        </div>
+        <p class="sub-text" style="margin-top:0;">Залей видео или кружок в Telegram / облако / YouTube (доступ по ссылке) и вставь ссылку сюда. Заказчик проверит и подтвердит награду.</p>
+        <input id="proof-link" placeholder="Ссылка на видео-пруф (https://...)">
+        <input id="proof-note" placeholder="Комментарий (напр: Сделал на 3 этаже, смотри с 0:15)">
+        <button class="btn full-width green" onclick="submitProof()">Отправить на проверку</button>
+    </div>
+</div>
+
+<div id="chat-modal" class="modal" style="display:none;">
+    <div class="modal-content">
+        <div class="modal-header">
+            <b id="chat-title">Анонимный канал</b>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <button id="dispute-btn" class="btn danger" style="display:none; padding:5px 8px;" onclick="openDispute()">⚠️ Меня кинули</button>
+                <button class="close-btn" onclick="closeChat()">✕</button>
+            </div>
+        </div>
+        <div id="chat-messages" class="chat-box"></div>
+        <div class="chat-input-row">
+            <input id="chat-input" placeholder="Сообщение...">
+            <button class="btn" onclick="sendChatMessage()">➤</button>
+        </div>
+    </div>
+</div>
+
+<div id="admin-modal" class="modal" style="display:none;">
+    <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
+        <div class="modal-header">
+            <b>👑 Пульт управления</b>
+            <button class="close-btn" onclick="closeAdminModal()">✕</button>
+        </div>
+        
+        <div class="admin-section">
+            <h4>🔑 Генератор доступа</h4>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+                <button class="btn gold" style="flex:1;" onclick="generateAdminInvite()">+ 1 Инвайт</button>
+                <button class="btn" style="flex:1;" onclick="generateBatchInvites()">+ 5 Инвайтов</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h4>👤 Управление игроком</h4>
+            <input id="adm-target-nick" placeholder="Позывной игрока (точно как в ленте)">
+            <div style="display:flex; gap:8px;">
+                <input id="adm-amount" type="number" placeholder="Кол-во (напр. 50 или -20)" style="margin:0;">
+                <button class="btn green" onclick="adminModifyUser('coins')">± HC</button>
+                <button class="btn" onclick="adminModifyUser('karma')">± Респект</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+                <button class="btn secondary" onclick="adminToggleFlag('verified')">✅ Выдать/снять галку</button>
+                <button class="btn danger" onclick="adminToggleFlag('isScammer')">🤡 Метка кидалы</button>
+                <button class="btn danger" onclick="adminToggleFlag('banned')">🚫 Бан / Разбан</button>
+            </div>
+        </div>
+
+        <div class="admin-section">
+            <h4>📋 Все участники (<span id="adm-users-count">0</span>)</h4>
+            <div id="adm-users-list" style="display:flex; flex-direction:column; gap:6px; margin-top:8px; font-size:12px;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

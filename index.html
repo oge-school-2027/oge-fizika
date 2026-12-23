@@ -4,191 +4,91 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Подготовка к ОГЭ — Тренажёр</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://gstatic.com"></script>
-    <script src="https://gstatic.com"></script>
-</head>
-<body>
-
-<div id="camouflage">
-    <h2>Тренажёр ОГЭ 2026 — Физика и Математика (Вариант №14)</h2>
-    <div class="task-box">
-        <b>Задание 18.</b> На клетчатой бумаге с размером клетки 1×1 изображён треугольник ABC. Найдите длину его средней линии, параллельной стороне AC.
-    </div>
-    <div class="task-box">
-        <b>Задание 21 (Физика).</b> Автомобиль массой 1,5 т движется равномерно по горизонтальному участку пути. Коэффициент трения равен 0,02. Определите силу тяги двигателя.
-    </div>
-    <button class="cam-back-btn" onclick="togglePanic()">Вернуться к статистике</button>
-</div>
-
-<div id="app">
-    <header>
-        <div class="logo">Школьный<span>Хаб</span> 🤫</div>
-        <div class="header-actions">
-            <button id="admin-panel-btn" class="admin-btn" style="display:none;" onclick="openAdminModal()">👑 Пульт</button>
-            <button class="panic-btn" onclick="togglePanic()">📚 ШУХЕР</button>
-        </div>
-    </header>
-
-    <div id="auth-view" class="box" style="display:none;">
-        <h3>Вход только для своих</h3>
-        <p class="sub-text">Полная анонимность: реальное имя не нужно. Слабым тут не место.</p>
-        <input id="inv-code" placeholder="Инвайт-код доступа">
-        <div class="nick-row">
-            <input id="reg-name" placeholder="Твой позывной">
-            <button class="dice-btn" onclick="genRandomNick()" title="Случайный позывной">🎲</button>
-        </div>
-        <input id="reg-grade" placeholder="Параллель (например, 8 или 9, можно скрыть)">
-        <button id="reg-btn" class="btn full-width" onclick="register()">Войти в систему</button>
-    </div>
-
-    <div id="main-view" style="display:none;">
-        <div class="profile-card">
-            <div>
-                <div class="user-title">
-                    <span id="user-name"></span>
-                    <span id="user-verified" style="display:none;" title="Отмечен админом">✅</span>
-                    <span id="user-scammer" class="scam-pill" style="display:none;">🤡 Кидала</span>
-                    <span id="user-rank" class="rank-pill"></span>
-                </div>
-                <div id="user-custom-title" class="custom-status" style="display:none;"></div>
-                <div class="user-stats">Баланс: <b id="user-coins">0</b> HC • Респект: <b id="user-karma">0</b></div>
-            </div>
-            <div class="invite-box" onclick="copyInvite()">
-                <span>Инвайт:</span>
-                <b id="invite-hint">🔒 2 дела</b>
-            </div>
-        </div>
-
-        <div class="tabs">
-            <button class="tab active" onclick="switchTab('all', this)">🔥 Всё подряд</button>
-            <button class="tab" onclick="switchTab('quest', this)">🎯 Задания</button>
-            <button class="tab" onclick="switchTab('market', this)">🛒 Бартер</button>
-            <button class="tab" onclick="switchTab('vibe', this)">📡 Инсайд / Опросы</button>
-            <button class="tab" onclick="switchTab('top', this)">🏆 Топ</button>
-            <button class="tab" onclick="switchTab('shop', this)">🛍️ Магазин</button>
-        </div>
-
-        <div id="create-form" class="box" style="display:none;">
-            <div class="form-header">
-                <h3>Новое задание или тема</h3>
-                <button class="close-btn" onclick="toggleForm()">✕</button>
-            </div>
-            <select id="p-type" onchange="toggleCreateFields()">
-                <option value="quest">🎯 Задание (жёсткий угар / испытание)</option>
-                <option value="market">🛒 Бартер / Шмот / Хавчик</option>
-                <option value="poll">📡 Анонимный опрос / Вброс</option>
-            </select>
-
-            <div id="standard-fields">
-                <select id="p-cat">
-                    <option>🔥 Жёсткий угар</option>
-                    <option>⚡ Опасная авантюра</option>
-                    <option>🎒 Снаряга и шмот</option>
-                    <option>🍔 Бартер и хавчик</option>
-                    <option>🕵️ Тайная операция</option>
-                </select>
-                <input id="p-title" placeholder="Суть (напр: Сделай это на глазах у всех...)">
-                <textarea id="p-desc" rows="2" placeholder="Подробности: локация, время, жёсткие условия..."></textarea>
-                
-                <select id="p-reward-type" onchange="toggleRewardInput()">
-                    <option value="hc">💎 Оплата в Хаб-коинах (HC)</option>
-                    <option value="barter">🎁 Бартер / Ништяки (залог 15 HC)</option>
-                </select>
-                <input id="p-reward-hc" type="number" min="5" max="1000" placeholder="Сколько HC заплатить (например, 35)">
-                <input id="p-reward-barter" style="display:none;" placeholder="Что отдашь за выполнение (напр: бургер, энергетик)">
-                
-                <div class="ttl-row">
-                    <input id="p-ttl-val" type="number" min="1" max="365" value="2" placeholder="Время">
-                    <select id="p-ttl-unit">
-                        <option value="1">Минут</option>
-                        <option value="60" selected>Часов</option>
-                        <option value="1440">Дней</option>
-                    </select>
-                </div>
-            </div>
-
-            <div id="poll-fields" style="display:none;">
-                <input id="poll-question" placeholder="Вопрос или вброс для своих">
-                <input id="poll-opt1" placeholder="Вариант 1">
-                <input id="poll-opt2" placeholder="Вариант 2">
-                <input id="poll-opt3" placeholder="Вариант 3 (необязательно)">
-            </div>
-
-            <button id="pub-btn" class="btn full-width" onclick="createPost()">Запустить</button>
-        </div>
-
-        <div id="feed" class="feed"></div>
-        <div id="vibe-feed" class="feed" style="display:none;"></div>
-        <div id="leaderboard" class="feed" style="display:none;"></div>
-        <div id="shop-view" class="feed" style="display:none;"></div>
-
-        <button id="fab-btn" class="fab" onclick="toggleForm()">+</button>
-    </div>
-</div>
-
-<!-- Модалка сдачи видео-отчёта -->
-<div id="proof-modal" class="modal" style="display:none;">
-    <div class="modal-content">
-        <div class="modal-header">
-            <b>📹 Сдать видео-отчёт</b>
-            <button class="close-btn" onclick="closeProofModal()">✕</button>
-        </div>
-        <p class="sub-text" style="margin-top:0;">Залей видео или кружок в Telegram / облако / YouTube (доступ по ссылке) и вставь ссылку сюда. Заказчик проверит и подтвердит награду.</p>
-        <input id="proof-link" placeholder="Ссылка на видео-пруф (https://...)">
-        <input id="proof-note" placeholder="Комментарий (напр: Сделал на 3 этаже, смотри с 0:15)">
-        <button class="btn full-width green" onclick="submitProof()">Отправить на проверку</button>
-    </div>
-</div>
-
-<!-- Чат сделки -->
-<div id="chat-modal" class="modal" style="display:none;">
-    <div class="modal-content">
-        <div class="modal-header">
-            <b id="chat-title">Анонимный канал</b>
-            <div style="display:flex; gap:8px; align-items:center;">
-                <button id="dispute-btn" class="btn danger" style="display:none; padding:5px 8px;" onclick="openDispute()">⚠️ Меня кинули</button>
-                <button class="close-btn" onclick="closeChat()">✕</button>
-            </div>
-        </div>
-        <div id="chat-messages" class="chat-box"></div>
-        <div class="chat-input-row">
-            <input id="chat-input" placeholder="Сообщение...">
-            <button class="btn" onclick="sendChatMessage()">➤</button>
-        </div>
-    </div>
-</div>
-
-<!-- Админ-панель -->
-<div id="admin-modal" class="modal" style="display:none;">
-    <div class="modal-content" style="max-height: 85vh; overflow-y: auto;">
-        <div class="modal-header">
-            <b>👑 Пульт управления</b>
-            <button class="close-btn" onclick="closeAdminModal()">✕</button>
-        </div>
-        
-        <div class="admin-section">
-            <h4>🔑 Генератор доступа</h4>
-            <div style="display:flex; gap:8px; margin-top:6px;">
-                <button class="btn gold" style="flex:1;" onclick="generateAdminInvite()">+ 1 Инвайт</button>
-                <button class="btn" style="flex:1;" onclick="generateBatchInvites()">+ 5 Инвайтов</button>
-            </div>
-        </div>
-
-        <div class="admin-section">
-            <h4>👤 Управление игроком</h4>
-            <input id="adm-target-nick" placeholder="Позывной игрока (точно как в ленте)">
-            <div style="display:flex; gap:8px;">
-                <input id="adm-amount" type="number" placeholder="Кол-во (напр. 50 или -20)" style="margin:0;">
-                <button class="btn green" onclick="adminModifyUser('coins')">± HC</button>
-                <button class="btn" onclick="adminModifyUser('karma')">± Респект</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-                <button class="btn secondary" onclick="adminToggleFlag('verified')">✅ Выдать/снять галку</button>
-                <button class="btn danger" onclick="adminToggleFlag('isScammer')">🤡 Метка кидалы</button>
-                <button class="btn danger" onclick="adminToggleFlag('banned')">🚫 Бан / Разбан</button>
-            </div>
-        </div>
-
-        <div class="admin-section">
-            <h4>📋 Все участники (<span id="adm-users-count">0</span>)</h4>
+    <script>
+        (function() {
+            const base = ['https:/', '/https://gstatic.com', '/firebasejs/10.7.1/'].join('');
+            document.write('<scr' + 'ipt src="' + base + 'firebase-app-compat.js"></scr' + 'ipt>');
+            document.write('<scr' + 'ipt src="' + base + 'firebase-database-compat.js"></scr' + 'ipt>');
+        })();
+    </script>
+    <style>
+        :root { --bg: #0f1115; --card: #181b22; --accent: #6c5ce7; --quest: #e17055; --vibe: #00cec9; --gold: #fdcb6e; --green: #00b894; --red: #ff7675; --text: #f5f6fa; --muted: #8395a7; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text); max-width: 500px; margin: 0 auto; padding-bottom: 85px; touch-action: manipulation; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--card); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #252a34; }
+        .logo { font-weight: 800; font-size: 18px; }
+        .logo span { color: var(--accent); }
+        .header-actions { display: flex; gap: 8px; }
+        .panic-btn { background: #2d3436; color: #dfe6e9; border: 1px solid #636e72; padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600; }
+        .admin-btn { background: rgba(253, 203, 110, 0.15); color: var(--gold); border: 1px solid var(--gold); padding: 6px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+        .profile-card { margin: 12px 16px 0; background: var(--card); border: 1px solid #252a34; border-radius: 12px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; }
+        .user-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .neon-nick { color: #00cec9; text-shadow: 0 0 8px rgba(0, 206, 201, 0.6); }
+        .crimson-nick { color: #ff7675; text-shadow: 0 0 8px rgba(255, 118, 117, 0.6); }
+        .custom-status { font-size: 11px; color: var(--gold); font-weight: 600; margin-bottom: 3px; }
+        .rank-pill { font-size: 11px; background: rgba(108, 92, 231, 0.2); color: #a29bfe; padding: 2px 7px; border-radius: 6px; }
+        .scam-pill { font-size: 11px; background: rgba(214, 48, 49, 0.25); color: var(--red); padding: 2px 7px; border-radius: 6px; font-weight: 800; }
+        .user-stats { font-size: 12px; color: var(--muted); }
+        .user-stats b { color: var(--green); }
+        .invite-box { text-align: right; background: #0f1115; padding: 6px 10px; border-radius: 8px; border: 1px dashed #3d4452; cursor: pointer; }
+        .invite-box span { display: block; font-size: 10px; color: var(--muted); }
+        .invite-box b { font-size: 12px; color: #a29bfe; }
+        .tabs { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; }
+        .tab { background: var(--card); border: 1px solid #252a34; color: var(--muted); padding: 8px 13px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+        .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .feed { padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+        .card { background: var(--card); border-radius: 14px; padding: 14px; border: 1px solid #252a34; }
+        .card.quest { border-left: 4px solid var(--quest); }
+        .card.market { border-left: 4px solid var(--accent); }
+        .card.poll { border-left: 4px solid var(--vibe); }
+        .card.pinned { border: 1px solid var(--gold); box-shadow: 0 0 14px rgba(253, 203, 110, 0.15); }
+        .card.disputed { border: 1px solid var(--red); box-shadow: 0 0 14px rgba(255, 118, 117, 0.2); }
+        .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+        .badge { display: inline-block; font-size: 11px; padding: 3px 8px; border-radius: 6px; font-weight: 700; text-transform: uppercase; }
+        .badge.quest { background: rgba(225, 112, 85, 0.15); color: var(--quest); }
+        .badge.market { background: rgba(108, 92, 231, 0.15); color: #a29bfe; }
+        .badge.poll { background: rgba(0, 206, 201, 0.15); color: var(--vibe); }
+        .timer-tag { font-size: 11px; color: var(--muted); }
+        .pin-tag { color: var(--gold); font-size: 11px; font-weight: 800; }
+        .dispute-tag { color: var(--red); font-size: 11px; font-weight: 800; }
+        .card h3 { font-size: 16px; margin-bottom: 6px; }
+        .card p { font-size: 14px; color: #c8d6e5; line-height: 1.4; margin-bottom: 10px; }
+        .proof-box { background: rgba(0, 184, 148, 0.1); border: 1px solid rgba(0, 184, 148, 0.35); padding: 9px 11px; border-radius: 9px; margin-bottom: 10px; font-size: 12px; }
+        .proof-box a { color: #00cec9; font-weight: 700; word-break: break-all; }
+        .card-author { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .report-btn { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 2px 6px; }
+        .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px solid #252a34; padding-top: 10px; }
+        .reward { font-weight: 700; color: var(--green); font-size: 13px; }
+        .btn { background: var(--accent); color: white; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 12px; }
+        .btn.green { background: var(--green); color: #0f1115; }
+        .btn.secondary { background: #2d3436; color: #dfe6e9; }
+        .btn.gold { background: rgba(253, 203, 110, 0.15); color: var(--gold); border: 1px solid var(--gold); }
+        .btn.danger { background: rgba(214, 48, 49, 0.25); color: var(--red); }
+        .btn.full-width { width: 100%; padding: 11px; font-size: 14px; }
+        .btn.taken { background: #2d3436; color: var(--muted); cursor: default; }
+        .poll-opt { width: 100%; text-align: left; background: #0f1115; border: 1px solid #2f3640; color: var(--text); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; cursor: pointer; display: flex; justify-content: space-between; font-size: 13px; }
+        .poll-opt.voted { border-color: var(--vibe); background: rgba(0, 206, 201, 0.1); }
+        .box { margin: 16px; background: var(--card); padding: 18px; border-radius: 16px; border: 1px solid #252a34; }
+        .form-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .sub-text { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+        .nick-row, .ttl-row { display: flex; gap: 8px; }
+        .dice-btn { background: #2d3436; border: 1px solid #3d4452; color: white; border-radius: 8px; padding: 0 14px; margin-top: 6px; margin-bottom: 12px; font-size: 18px; cursor: pointer; }
+        input, select, textarea { width: 100%; background: #0f1115; border: 1px solid #2f3640; color: white; padding: 10px; border-radius: 8px; margin-top: 6px; margin-bottom: 12px; font-size: 14px; }
+        .fab { position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: white; width: 56px; height: 56px; border-radius: 50%; border: none; font-size: 28px; box-shadow: 0 4px 15px rgba(108, 92, 231, 0.5); cursor: pointer; }
+        .leader-row, .shop-item { background: var(--card); padding: 13px 14px; border-radius: 12px; border: 1px solid #252a34; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+        .modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.8); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+        .modal-content { background: var(--card); width: 100%; max-width: 500px; border-radius: 18px 18px 0 0; padding: 16px; border-top: 1px solid #2f3640; }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 1px solid #252a34; margin-bottom: 10px; }
+        .close-btn { background: transparent; border: none; color: var(--muted); font-size: 20px; cursor: pointer; padding: 2px 6px; }
+        .chat-box { height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+        .chat-msg { background: #0f1115; padding: 8px 12px; border-radius: 10px; font-size: 13px; max-width: 82%; }
+        .chat-msg.mine { align-self: flex-end; background: rgba(108, 92, 231, 0.25); border: 1px solid rgba(108, 92, 231, 0.4); }
+        .chat-msg span { display: block; font-size: 10px; color: var(--muted); margin-bottom: 3px; }
+        .chat-input-row { display: flex; gap: 8px; margin-top: 10px; }
+        .chat-input-row input { margin: 0; }
+        .admin-section { background: #0f1115; padding: 12px; border-radius: 12px; margin-bottom: 12px; border: 1px solid #252a34; }
+        .admin-section h4 { font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+        .adm-user-row { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 8px 10px; border-radius: 8px; }
+        #camouflage { display: none; background: #ffffff; color: #222; min-height: 100vh; padding: 20px; }
+        #camouflage h2 { font-size: 18px; margin-bottom: 12px; border-bottom: 2px solid #333; padding-bottom: 6px; }
+        .task-box { background: #f8f9fa; border: 1px solid #ddd; padding: 14px; border-radius: 6px; margin-bottom: 12px; font-size: 14px; line-height: 1.5; }
